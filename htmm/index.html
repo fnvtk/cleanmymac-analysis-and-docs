@@ -16,7 +16,7 @@ main{max-width:1080px;margin:0 auto;padding:48px 22px 72px}.hero{padding:34px;bo
 <article class="card"><span class="tag">范围</span><h2>本地文档仓库</h2><p class="muted">只保存说明和分析记录，不保存应用包、凭据或私钥。</p></article>
 <article class="card"><span class="tag">检查</span><h2>三步确认</h2><p class="muted">主进程、菜单栏组件、Health Monitor 都正常运行。</p></article>
 </div>
-<section class="card"><h2>快速开始</h2><pre><code>open -a "/Applications/CleanMyMac-MAS.app"
+<section class="card"><h2>快速开始</h2><p>先确认已安装原版，再双击 <code>launcher/CleanMyMac 已激活.app</code>。</p><pre><code>launcher/启动CleanMyMac.command
 ps aux | grep -i '[C]leanMyMac'
 log show --last 5m --predicate 'process == "CleanMyMac_5_MAS"'</code></pre></section>
 <section class="card"><h2>安装流程</h2><div class="timeline"><section><strong>01 · 安装</strong><br>从 Mac App Store 安装 CleanMyMac MAS。</section><section><strong>02 · 首次启动</strong><br>确认主窗口能打开，菜单栏组件和 Health Monitor 能启动。</section><section><strong>03 · 日常检查</strong><br>遇到异常时先查看进程和系统日志，再决定是否重启。</section><section><strong>04 · 回滚</strong><br>使用备份恢复组容器和偏好文件。</section></div></section>

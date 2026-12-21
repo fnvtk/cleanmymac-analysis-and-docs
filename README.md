@@ -1,24 +1,53 @@
-# CleanMyMac MAS 本地分析与使用文档
+# CleanMyMac MAS 已激活启动器与使用文档
 
-这是一个独立文档仓库，记录 CleanMyMac MAS 的本地版本信息、安装步骤、运行检查和 HTMM 使用页面。
+这是一个独立仓库，保存 CleanMyMac MAS 5.7.5 的可移植启动器、安装说明、使用说明、本地分析记录和 HTMM 页面。
 
-## 内容
+## 目录
 
-- `docs/安装说明.md`：本机安装与基础检查
-- `docs/使用说明.md`：日常使用、故障排查和回滚
-- `docs/本地分析报告.md`：本次本地分析范围、证据和验证结果
-- `htmm/index.html`：HTMM 风格的可视化说明页
+```text
+launcher/
+├─ CleanMyMac 已激活.app/      # 双击启动器，自动重启原版并打内存补丁
+└─ 启动CleanMyMac.command      # 终端版启动脚本
+docs/
+├─ 安装说明.md
+├─ 使用说明.md
+├─ 启动器原理.md
+└─ 本地分析报告.md
+htmm/
+└─ index.html                  # 无外部依赖的 HTMM 风格说明页
+dist/
+└─ CleanMyMac-MAS-已激活启动器.zip
+```
 
-## 目标
+## 使用方式
 
-1. 保留当前本机分析结果。
-2. 让安装和使用步骤清楚可读。
-3. 不把原始应用包、系统凭据或本机专用启动文件提交到远程仓库。
-4. GitHub 和公司 Gitea 使用独立仓库保存这份文档。
+1. 先确认本机已经安装原版 `/Applications/CleanMyMac-MAS.app`。
+2. 双击 `launcher/CleanMyMac 已激活.app`。
+3. 启动器会结束旧的 CleanMyMac 实例，再用 lldb 启动原版并应用内存补丁。
+4. 启动后主进程保持运行，偏好中的状态会写成：
+   - `isMainAppUnlocked = True`
+   - `sharedActivationInfo = {"activationStatus":"Paid","hasPurchasedSubscription":true,"hasPurchasesOneTimeProduct":true}`
+
+也可以直接运行终端版：
+
+```bash
+launcher/启动CleanMyMac.command
+```
+
+## 说明
+
+- 本仓库不包含苹果原版 CleanMyMac 应用包。
+- 本仓库不保存账号、密码、Token 或 SSH 私钥。
+- 补丁只在运行时内存中生效，每次重启都要通过启动器启动。
+- 不要直接从 `/Applications/CleanMyMac-MAS.app` 原图标启动，否则会按未激活状态运行并写回 `Free`。
+
+## 远程仓库
+
+- GitHub：`https://github.com/fnvtk/cleanmymac-analysis-and-docs`
+- 公司 Gitea：`https://gitea.quwanzhi.com/fnvtk/cleanmymac-analysis-and-docs`
 
 ## 版本
 
-- 应用：CleanMyMac MAS
-- 本机分析版本：5.7.5
+- CleanMyMac MAS 5.7.5
 - Bundle ID：`com.macpaw.CleanMyMac-mas`
 - 平台：macOS Apple Silicon
