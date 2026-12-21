@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CleanMyMac MAS · HTMM 使用说明</title>
+<style>
+:root{--bg:#f6f7fb;--ink:#172033;--muted:#667085;--card:#fff;--line:#e5e7eb;--blue:#2563eb;--green:#16a34a;--amber:#d97706}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:48px 22px 72px}.hero{padding:34px;border-radius:28px;background:linear-gradient(135deg,#172554,#2563eb);color:white;box-shadow:0 18px 50px #1e3a8a33}.eyebrow{letter-spacing:.12em;text-transform:uppercase;opacity:.75;font-size:12px}.hero h1{font-size:42px;line-height:1.15;margin:12px 0}.hero p{max-width:700px;margin:0;opacity:.9}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 24px #1018280b}.card h2,.card h3{margin-top:0}.tag{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;background:#dcfce7;color:#166534}.muted{color:var(--muted)}pre{overflow:auto;background:#111827;color:#e5e7eb;padding:16px;border-radius:14px}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}.timeline{border-left:3px solid #bfdbfe;padding-left:20px}.timeline section{margin:0 0 22px}.timeline strong{color:var(--blue)}footer{color:var(--muted);text-align:center;margin-top:34px;font-size:13px}
+</style></head>
+<body><main>
+<section class="hero"><div class="eyebrow">HTMM · Local Documentation</div><h1>CleanMyMac MAS<br>安装与使用说明</h1><p>这是一份独立的本地文档。它说明应用版本、启动检查、日志查看、回滚方式和本地分析边界。</p></section>
+<div class="grid">
+<article class="card"><span class="tag">版本</span><h2>CleanMyMac MAS</h2><p class="muted">5.7.5 · com.macpaw.CleanMyMac-mas · Apple Silicon</p></article>
+<article class="card"><span class="tag">范围</span><h2>本地文档仓库</h2><p class="muted">只保存说明和分析记录，不保存应用包、凭据或私钥。</p></article>
+<article class="card"><span class="tag">检查</span><h2>三步确认</h2><p class="muted">主进程、菜单栏组件、Health Monitor 都正常运行。</p></article>
+</div>
+<section class="card"><h2>快速开始</h2><pre><code>open -a "/Applications/CleanMyMac-MAS.app"
+ps aux | grep -i '[C]leanMyMac'
+log show --last 5m --predicate 'process == "CleanMyMac_5_MAS"'</code></pre></section>
+<section class="card"><h2>安装流程</h2><div class="timeline"><section><strong>01 · 安装</strong><br>从 Mac App Store 安装 CleanMyMac MAS。</section><section><strong>02 · 首次启动</strong><br>确认主窗口能打开，菜单栏组件和 Health Monitor 能启动。</section><section><strong>03 · 日常检查</strong><br>遇到异常时先查看进程和系统日志，再决定是否重启。</section><section><strong>04 · 回滚</strong><br>使用备份恢复组容器和偏好文件。</section></div></section>
+<section class="grid"><article class="card"><h3>主进程</h3><pre><code>CleanMyMac_5_MAS</code></pre></article><article class="card"><h3>共享状态</h3><pre><code>~/Library/Group Containers/
+S8EX82NJP6.com.macpaw.CleanMyMac-mas/</code></pre></article><article class="card"><h3>分析字段</h3><pre><code>isMainAppUnlocked
+sharedActivationInfo
+freeTrialHasBeenActivated</code></pre></article></section>
+<footer>独立文档仓库 · GitHub 与公司 Gitea 双份保存</footer>
+</main></body></html>
